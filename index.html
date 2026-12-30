@@ -3,142 +3,153 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROJECT 3301</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3301</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080808;color:#ddd;
- font-family:"Courier New",monospace;
- padding:35px 18px;
+ margin:0;
+ background:#080808;
+ color:#ddd;
+ font-family:monospace;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
 }
-main{max-width:750px;margin:auto}
-header{text-align:center;border-bottom:1px solid #444;padding:25px}
-h1{font-size:38px;letter-spacing:9px;color:white}
-.small{color:#777;font-size:12px;letter-spacing:3px}
-.panel{margin-top:35px;border:1px solid #444;padding:25px}
-h2{color:#b9d8bd;font-size:20px}
-pre{
- white-space:pre-wrap;overflow-wrap:anywhere;
- background:#111;padding:20px;color:#c4e6c8;
- line-height:1.8;
+main{
+ width:100%;
+ max-width:650px;
+ text-align:center;
+}
+.logo{
+ font-size:12px;
+ letter-spacing:7px;
+ color:#777;
+ margin-bottom:55px;
+}
+.number{
+ font-size:45px;
+ letter-spacing:12px;
+ color:white;
+ margin-bottom:45px;
+}
+#cipher{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font-size:17px;
+ line-height:2;
+ color:#c8d8ca;
+ margin:35px 0;
 }
 input{
- width:100%;padding:14px;background:#111;
- border:1px solid #555;color:white;
- font:16px monospace;margin-top:12px;
+ display:block;
+ width:100%;
+ background:transparent;
+ border:0;
+ border-bottom:1px solid #555;
+ padding:15px;
+ color:white;
+ font:17px monospace;
+ text-align:center;
+ outline:none;
 }
+input:focus{border-color:white}
 button{
- padding:13px 22px;background:#d5e5d7;
- border:0;margin-top:12px;cursor:pointer;
- font-weight:bold;font-family:monospace;
+ background:transparent;
+ color:#888;
+ border:1px solid #444;
+ padding:12px 30px;
+ margin-top:25px;
+ font-family:monospace;
+ cursor:pointer;
 }
-#status{color:#b9d8bd;margin-top:15px}
-footer{text-align:center;color:#555;margin-top:40px;font-size:11px}
+button:hover{color:white;border-color:white}
+#status{
+ color:#aaa;
+ margin-top:20px;
+ min-height:25px;
+ font-size:12px;
+}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <main>
-<header>
-<div class="small">INDEPENDENT ENCRYPTED ARCHIVE</div>
-<h1>3301</h1>
-<div class="small">THE UNKNOWN SIGNAL</div>
-</header>
+<div class="logo">UNKNOWN ARCHIVE</div>
+<div class="number">3301</div>
 
-<section class="panel" id="game">
-<div class="small" id="level">STAGE 01 / 04</div>
-<h2 id="title">Первый сигнал</h2>
-<p id="description">
-Расшифруй шестнадцатеричное сообщение.
-Затем найди подсказку в списке.
-</p>
-<pre id="cipher"></pre>
-<p id="hint"></p>
-<input id="answer" placeholder="ВВЕДИ ОТВЕТ" autocomplete="off">
-<button onclick="check()">ПОДТВЕРДИТЬ</button>
+<section id="game">
+<div id="cipher"></div>
+
+<input id="answer" autocomplete="off" spellcheck="false">
+<button onclick="check()">ENTER</button>
 <div id="status"></div>
 </section>
 
-<section class="panel" id="final" hidden>
-<div class="small">ALL STAGES COMPLETED</div>
-<h2>СИГНАЛ ПРИНЯТ.</h2>
-<p>Ты прошёл все испытания.</p>
-<pre>
+<section id="final" class="hidden">
+<div class="number">3301</div>
+<div id="cipher">
 THE END IS ONLY THE BEGINNING.
-3301
-</pre>
+</div>
 </section>
-
-<footer>THINK BEYOND THE OBVIOUS.</footer>
 </main>
 
 <script>
-const stages=[
+const levels=[
 {
-title:"Первый сигнал",
-description:"Переведи HEX в ASCII. Затем найди общее слово, которое связывает первые буквы списка.",
-cipher:"4F 52 42 49 54\n\nOCEAN\nRIVER\nBIRD\nIGLOO\nTREE",
-hint:"Подсказка: первые буквы строк образуют английское слово.",
+code:"4F 52 42 49 54",
 answer:"ORBIT"
 },
 {
-title:"Второй сигнал",
-description:"Расшифруй сообщение шифром Цезаря. Буквы сдвинуты на три позиции вперёд.",
-cipher:"WKH NHB LV PLUURU",
-hint:"Сдвинь каждую букву назад на 3 позиции. Введи последнее слово.",
+code:"PLUURU",
 answer:"MIRROR"
 },
 {
-title:"Третий сигнал",
-description:"Используй ключ MIRROR для шифра Виженера. Расшифруй сообщение и найди последнее слово.",
-cipher:"FPV WWEMT NFFU UA VTZZBAV",
-hint:"Ключ повторяется. A означает сдвиг 0.",
+code:"QKCZDJQ",
 answer:"ECLIPSE"
 },
 {
-title:"Последний сигнал",
-description:"Переведи двоичный код в ASCII. Введи последнее слово.",
-cipher:"01010100 01001000 01000101\n01000101 01001110 01000100\n01001001 01010011\n01010000 01001000 01001111 01000101 01001110 01001001 01011000",
-hint:"Каждая группа из восьми бит — один символ ASCII.",
+code:"01010000 01001000 01001111\n01000101 01001110 01001001 01011000",
 answer:"PHOENIX"
 }
 ];
 
-let current=0;
+let stage=0;
 
-function show(){
- const s=stages[current];
- document.getElementById("level").textContent=
- "STAGE "+String(current+1).padStart(2,"0")+" / 04";
- document.getElementById("title").textContent=s.title;
- document.getElementById("description").textContent=s.description;
- document.getElementById("cipher").textContent=s.cipher;
- document.getElementById("hint").textContent=s.hint;
+function display(){
+ document.getElementById("cipher").textContent=
+ levels[stage].code;
  document.getElementById("answer").value="";
  document.getElementById("status").textContent="";
 }
 
 function check(){
- const value=document.getElementById("answer").value
- .trim().toUpperCase();
+ const value=document.getElementById("answer")
+ .value.trim().toUpperCase();
 
- if(value===stages[current].answer){
- current++;
- if(current===stages.length){
- document.getElementById("game").hidden=true;
- document.getElementById("final").hidden=false;
- }else show();
+ if(value===levels[stage].answer){
+  stage++;
+
+  if(stage===levels.length){
+   document.getElementById("game").classList.add("hidden");
+   document.getElementById("final").classList.remove("hidden");
+  }else{
+   display();
+  }
  }else{
- document.getElementById("status").textContent=
- "ОТВЕТ НЕВЕРНЫЙ. ПОПРОБУЙ ЕЩЁ.";
+  document.getElementById("status").textContent=
+  "ACCESS DENIED";
  }
 }
 
-document.getElementById("answer").addEventListener("keydown",e=>{
+document.getElementById("answer")
+.addEventListener("keydown",function(e){
  if(e.key==="Enter")check();
 });
 
-show();
+display();
 </script>
 </body>
 </html>

@@ -1,28 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT 3301</title>
 <style>
-body {
-  background: white;
-  color: black;
-  font-family: monospace;
-  font-size: 16px;
-  white-space: pre-wrap;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#ddd;
+ font-family:"Courier New",monospace;
+ padding:35px 18px;
 }
+main{max-width:750px;margin:auto}
+header{text-align:center;border-bottom:1px solid #444;padding:25px}
+h1{font-size:38px;letter-spacing:9px;color:white}
+.small{color:#777;font-size:12px;letter-spacing:3px}
+.panel{margin-top:35px;border:1px solid #444;padding:25px}
+h2{color:#b9d8bd;font-size:20px}
+pre{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ background:#111;padding:20px;color:#c4e6c8;
+ line-height:1.8;
+}
+input{
+ width:100%;padding:14px;background:#111;
+ border:1px solid #555;color:white;
+ font:16px monospace;margin-top:12px;
+}
+button{
+ padding:13px 22px;background:#d5e5d7;
+ border:0;margin-top:12px;cursor:pointer;
+ font-weight:bold;font-family:monospace;
+}
+#status{color:#b9d8bd;margin-top:15px}
+footer{text-align:center;color:#555;margin-top:40px;font-size:11px}
 </style>
 </head>
 <body>
-11010000 10011111 11010001 10000000 11010000 10111000 11010000 10110010 11010000 10110101 11010001 10000010 00101100 00100000
-11010000 10010100 11010000 10110101 11010000 10110100 00100000
-11010000 10011100 11010000 10111110 11010001 10000000 11010000 10111110 11010001 10111110 00100001 00100000
-11010000 10010101 11010001 10000001 11010000 10111011 11010000 10111000 00100000
-11010001 10000010 11010001 10000011 11010001 10100010 00101100 00100000
-11010001 10000010 11010000 10111110 00100000
-11010001 10000001 11010001 10000011 11010000 10111110 11010001 10001000 00100000
-11010000 10110111 11010000 10110000 11010000 10110000 11010000 10110100 11010000 10111010 11010001 10000011 00101110 00100000
-11010000 10010110 11010000 10110100 11010001 10000011 00100000
-11010000 10111110 11010001 10000000 11010001 10000001 11010000 10111110 11010000 10110100 00100001
+<main>
+<header>
+<div class="small">INDEPENDENT ENCRYPTED ARCHIVE</div>
+<h1>3301</h1>
+<div class="small">THE UNKNOWN SIGNAL</div>
+</header>
+
+<section class="panel" id="game">
+<div class="small" id="level">STAGE 01 / 04</div>
+<h2 id="title">Первый сигнал</h2>
+<p id="description">
+Расшифруй шестнадцатеричное сообщение.
+Затем найди подсказку в списке.
+</p>
+<pre id="cipher"></pre>
+<p id="hint"></p>
+<input id="answer" placeholder="ВВЕДИ ОТВЕТ" autocomplete="off">
+<button onclick="check()">ПОДТВЕРДИТЬ</button>
+<div id="status"></div>
+</section>
+
+<section class="panel" id="final" hidden>
+<div class="small">ALL STAGES COMPLETED</div>
+<h2>СИГНАЛ ПРИНЯТ.</h2>
+<p>Ты прошёл все испытания.</p>
+<pre>
+THE END IS ONLY THE BEGINNING.
+3301
+</pre>
+</section>
+
+<footer>THINK BEYOND THE OBVIOUS.</footer>
+</main>
+
+<script>
+const stages=[
+{
+title:"Первый сигнал",
+description:"Переведи HEX в ASCII. Затем найди общее слово, которое связывает первые буквы списка.",
+cipher:"4F 52 42 49 54\n\nOCEAN\nRIVER\nBIRD\nIGLOO\nTREE",
+hint:"Подсказка: первые буквы строк образуют английское слово.",
+answer:"ORBIT"
+},
+{
+title:"Второй сигнал",
+description:"Расшифруй сообщение шифром Цезаря. Буквы сдвинуты на три позиции вперёд.",
+cipher:"WKH NHB LV PLUURU",
+hint:"Сдвинь каждую букву назад на 3 позиции. Введи последнее слово.",
+answer:"MIRROR"
+},
+{
+title:"Третий сигнал",
+description:"Используй ключ MIRROR для шифра Виженера. Расшифруй сообщение и найди последнее слово.",
+cipher:"FPV WWEMT NFFU UA VTZZBAV",
+hint:"Ключ повторяется. A означает сдвиг 0.",
+answer:"ECLIPSE"
+},
+{
+title:"Последний сигнал",
+description:"Переведи двоичный код в ASCII. Введи последнее слово.",
+cipher:"01010100 01001000 01000101\n01000101 01001110 01000100\n01001001 01010011\n01010000 01001000 01001111 01000101 01001110 01001001 01011000",
+hint:"Каждая группа из восьми бит — один символ ASCII.",
+answer:"PHOENIX"
+}
+];
+
+let current=0;
+
+function show(){
+ const s=stages[current];
+ document.getElementById("level").textContent=
+ "STAGE "+String(current+1).padStart(2,"0")+" / 04";
+ document.getElementById("title").textContent=s.title;
+ document.getElementById("description").textContent=s.description;
+ document.getElementById("cipher").textContent=s.cipher;
+ document.getElementById("hint").textContent=s.hint;
+ document.getElementById("answer").value="";
+ document.getElementById("status").textContent="";
+}
+
+function check(){
+ const value=document.getElementById("answer").value
+ .trim().toUpperCase();
+
+ if(value===stages[current].answer){
+ current++;
+ if(current===stages.length){
+ document.getElementById("game").hidden=true;
+ document.getElementById("final").hidden=false;
+ }else show();
+ }else{
+ document.getElementById("status").textContent=
+ "ОТВЕТ НЕВЕРНЫЙ. ПОПРОБУЙ ЕЩЁ.";
+ }
+}
+
+document.getElementById("answer").addEventListener("keydown",e=>{
+ if(e.key==="Enter")check();
+});
+
+show();
+</script>
 </body>
 </html>
